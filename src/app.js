@@ -1,0 +1,12 @@
+const express = require('express');
+const { prisma } = require('./config');
+const users = require('./routes/users');
+const posts = require('./routes/posts');
+const errorHandler = require('./middleware/errorHandler');
+const app = express();
+app.use(express.json({ limit: '32kb' }));
+app.use('/api/users', users(prisma));
+app.use('/api/posts', posts(prisma));
+app.use((req, res) => res.status(404).json({ error: 'Маршрут не найден' }));
+app.use(errorHandler);
+module.exports = app;
